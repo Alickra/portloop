@@ -103,6 +103,7 @@ PortLoop：把 Fabric 模组迁移到 Minecraft 26.x 并验证仍能运行的 CL
 - [x] 集成：`npm test` = `node --test` 166/166 全绿；新增 `test/integration.test.js` 8 用例（CLI 端到端 + MCP + scan→migrate→scan 错误 32→10）
 - [x] 真实 Gradle 冒烟：Gradle 9.8.0 + Temurin JDK 25 构建 `modern-26.4-mod` `BUILD SUCCESSFUL`（产出 jar）；`portloop verify` 在 26.4 夹具 PASS（~9.4s），在迁移后 legacy 副本 FAIL→triage=dependency（`modmenu:11.0.3` 过期）
 - [x] 文档数字修正：重命名 140 类 + 139 成员 = 279；检测规则 22 条（PL001–PL022）；README 加「Verified on 2026-12-29」表
+- [x] GitHub 仓库已创建并推送：https://github.com/Alickra/portloop（public，Release v0.1.0，CI 4/4 全绿）
 - [ ] FlovaKoda 视频：按 `docs/FlovaKoda-宣传视频制作单.md` 录 6 段素材并生成成片
 
 **下一步（按优先级）**

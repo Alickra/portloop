@@ -119,3 +119,50 @@ Deliver: 16:9 master + 9:16 vertical cut (keep 0-8, 8-24, 36-52, 70-75; bigger c
 - 封面字（16:9 与 9:16 各一版）：`26.x 模组迁移` / `一条命令 · 迁移完还能跑`
 - 简介里的 GitHub 链接、安装命令在成片后统一替换。
 - 所有数字（规则数、检测数、迁移前后 error 数）以真实输出为准；若改动代码后数字变了，先改提示词角标再导出。
+
+
+---
+
+## 六、已生成的现成素材（2026-12-29，可直接上传 FlovaKoda）
+
+上级工作区 `video-assets/` 下已有真实 CLI 输出驱动的素材，可跳过录屏直接进 FlovaKoda：
+
+| 路径 | 内容 | 用途 |
+|---|---|---|
+| `video-assets/out/portloop-promo-16x9.mp4` | 59s 成片（1920x1080，H.264+AAC，中文 TTS 旁白+合成铺底） | 直接上传给 FlovaKoda 重剪/换风格，或直接发布 |
+| `video-assets/out/portloop-promo-9x16.mp4` | 48s 竖屏版（1080x1920） | 抖音/小红书/Shorts |
+| `video-assets/frames/*.png` | 10 张 16:9 帧（01-before / 02-migrate / 02b-manual / 03-report / 04-verify / 04b-verify-fail / 05-mcp / 06-after / 07-pain / 08-end） | 上传给 FlovaKoda 作为画面素材 |
+| `video-assets/frames-vertical/*.png` | 6 张 9:16 帧 | 竖屏重剪素材 |
+| `video-assets/audio/seg01..seg10.wav` | 10 段中文旁白 | 旁白音轨 |
+| `video-assets/raw/*.txt` | 真实 CLI 输出文本 | 想重做帧时的原始数据 |
+
+### FlovaKoda 界面填写步骤（新对话页）
+
+1. 点 **「先导入素材」** → 选择 `video-assets/frames` 整个文件夹（或直接选 `video-assets/out/portloop-promo-16x9.mp4` 让 Agent 重剪）。
+2. 输入框粘贴下面的提示词（用现成素材的版本）。
+3. 左下角「放到」保持 **新项目**（会自动建项目，可改名 `PortLoop 宣传片`）。
+4. 点发送，等 Agent 出初版；不满意就在对话里说「镜头 2 换更快的节奏 / 字幕放大 / 配乐换合成器」迭代。
+
+### 现成素材版提示词（中文，直接粘贴）
+
+```
+用我上传的素材（10 张 PortLoop 终端风格画面帧 + 18 段中文旁白音频），剪一条 60 秒开发者工具宣传片，16:9，1920x1080，30fps。
+风格：终端美学 / 极客 / 快节奏科技评测（MKBHD 节奏 + Fireship 字幕卡点），深色背景，青绿色强调色 #3DDC97，无真人出镜，冷静不浮夸。
+
+镜头顺序与时长按旁白对齐：
+1. 07-pain  + seg01（6.8s）「26.1 去混淆 · Yarn 退役」——开场痛点
+2. 01-before + seg02（5.0s）scan 32 个 error
+3. 02-migrate + seg03（10.4s）migrate 29 处变更
+4. 02b-manual + seg04（3.9s）manual 清单
+5. 03-report + seg05（5.1s）迁移报告
+6. 04-verify + seg06（4.5s）verify PASS
+7. 04b-verify-fail + seg07（5.7s）verify FAIL → triage 到坐标
+8. 05-mcp + seg08（4.6s）MCP server
+9. 06-after + seg09（4.1s）0 errors
+10. 08-end + seg10（5.2s）口号 + GitHub 地址
+
+字幕：烧录在底部，白字深描边，关键词青绿高亮，每屏 ≤14 字；命令片段用等宽卡片。
+转场：硬切 + 光标闪烁，不要花哨 3D 转场。
+配乐：低调合成器，音量 -16 LUFS，旁白时压低到 -22dB；旁白用我上传的音频。
+输出：16:9 成片 + 自动切一条 9:16 竖屏（只留 1 / 3 / 7 / 9 / 10 五段，字幕放大居中）。
+```
