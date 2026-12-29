@@ -187,7 +187,7 @@ test('migrates legacy 1.21 mod to 26.4: build, properties, wrapper, metadata, mi
     assert.match(build, /targetCompatibility = JavaVersion\.VERSION_25/);
     assert.doesNotMatch(build, /VERSION_21/);
     assert.doesNotMatch(build, /release = 21/);
-    assert.match(build, /\njar \{\n\s+archiveClassifier = ""/);
+    assert.match(build, /\r?\njar \{\r?\n\s+archiveClassifier = ""/);
     // untouched parts
     assert.match(build, /id 'maven-publish'/);
     assert.match(build, /minecraft "com\.mojang:minecraft:\$\{project\.minecraft_version\}"/);
