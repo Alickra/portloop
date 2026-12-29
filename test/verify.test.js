@@ -150,20 +150,19 @@ test('findGradle: falls back to gradle on PATH (Windows PATHEXT / POSIX)', () =>
 
   assert.deepEqual(findGradle({ root: null, env, platform: 'win32' }), { command: winGradle, source: 'path' });
 
-  const posixBin = makeTempDir();
-  const posixGradle = path.join(posixBin, 'gradle');
-  fs.writeFileSync(posixGradle, '#!/bin/sh\n');
-  fs.chmodSync(posixGradle, 0o755);
-  // On Windows the temp dir is "C:\...", whose drive colon would be split as a
-  // POSIX PATH separator; strip it so this behaves like a POSIX PATH entry.
-  const posixPath = posixBin.replace(/^[A-Za-z]:/, '');
-  const foundPosix = findGradle({ root: null, env: { PATH: posixPath }, platform: 'linux' });
-  assert.equal(foundPosix.source, 'path');
-  assert.equal(path.resolve(foundPosix.command), path.resolve(posixGradle));
-
-  // Non-executable file on POSIX is not a launcher. (On Windows the X_OK check
-  // in fs.accessSync is effectively a no-op, so only assert this on POSIX.)
+  // POSIX PATH lookup is only exercised on a real POSIX host: on Windows a
+  // temp dir lives on some drive (e.g. D:\a\...), and stripping the drive
+  // letter to survive ':' splitting points at a path that may not exist.
   if (process.platform !== 'win32') {
+    const posixBin = makeTempDir();
+    const posixGradle = path.join(posixBin, 'gradle');
+    fs.writeFileSync(posixGradle, '#!/bin/sh\n');
+    fs.chmodSync(posixGradle, 0o755);
+    const foundPosix = findGradle({ root: null, env: { PATH: posixBin }, platform: 'linux' });
+    assert.equal(foundPosix.source, 'path');
+    assert.equal(path.resolve(foundPosix.command), path.resolve(posixGradle));
+
+    // Non-executable file on POSIX is not a launcher.
     const notExec = path.join(makeTempDir(), 'gradle');
     fs.writeFileSync(notExec, 'nope');
     fs.chmodSync(notExec, 0o644);
