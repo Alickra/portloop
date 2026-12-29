@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "legacy-mod",
+  "version": "${version}",
+  "name": "Legacy Mod",
+  "description": "A 1.21.11 Fabric mod fixture used by PortLoop tests.",
+  "authors": ["PortLoop"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.legacymod.LegacyMod"],
+    "client": ["com.example.legacymod.client.LegacyModClient"]
+  },
+  "mixins": ["legacy-mod.mixins.json"],
+  "accessWidener": "legacymod.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric": "*",
+    "fabric-api": "*"
+  }
+}

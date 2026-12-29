@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "modern-mod",
+  "version": "${version}",
+  "name": "Modern Mod",
+  "description": "A 26.4 Fabric mod fixture used by PortLoop tests.",
+  "authors": ["PortLoop"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.modernmod.ModernMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

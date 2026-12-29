@@ -1,0 +1,26 @@
+{
+  "name": "portloop",
+  "version": "0.1.0",
+  "description": "Migrate Fabric mods to Minecraft 26.x and prove they still run — migrate, compile, headless verify, triage, MCP.",
+  "type": "module",
+  "bin": {
+    "portloop": "bin/portloop.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/portloop.js scan fixtures/legacy-1.21-mod"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT"
+}

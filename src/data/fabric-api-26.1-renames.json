@@ -1,0 +1,1574 @@
+{
+ "source": "Fabric API 26.1 Porting Guide (https://docs.fabricmc.net/26.1.2/develop/porting/fabric-api) + official IDEA migration map (fabric-api-26-1-migration-map.xml), retrieved 2026-12-29",
+ "version": "26.1",
+ "classRenames": [
+  {
+   "old": "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$SpawnSettingsContext",
+   "new": "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$MobSpawnSettingsContext"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.command.v2.ClientCommandManager",
+   "new": "net.fabricmc.fabric.api.client.command.v2.ClientCommands"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder$EntryBuilder",
+   "new": "net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder$RegistrationBuilder"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents$EndWorldTick",
+   "new": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents$EndLevelTick"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents$StartWorldTick",
+   "new": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents$StartLevelTick"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents",
+   "new": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents$AfterClientWorldChange",
+   "new": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents$AfterClientLevelChange"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen",
+   "new": "net.fabricmc.fabric.api.client.creativetab.v1.FabricCreativeModeInventoryScreen"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.itemgroup.v1.package-info",
+   "new": "net.fabricmc.fabric.api.client.creativetab.v1.package-info"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper",
+   "new": "net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.keybinding.v1.package-info",
+   "new": "net.fabricmc.fabric.api.client.keymapping.v1.package-info"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.model.loading.v1.FabricBakedModelManager",
+   "new": "net.fabricmc.fabric.api.client.model.loading.v1.FabricModelManager"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperUnbakedGroupedBlockStateModel",
+   "new": "net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperUnbakedRootBlockStateModel"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents",
+   "new": "net.fabricmc.fabric.api.client.networking.v1.ServerboundConfigurationChannelEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Register",
+   "new": "net.fabricmc.fabric.api.client.networking.v1.ServerboundConfigurationChannelEvents$Register"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Unregister",
+   "new": "net.fabricmc.fabric.api.client.networking.v1.ServerboundConfigurationChannelEvents$Unregister"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents",
+   "new": "net.fabricmc.fabric.api.client.networking.v1.ServerboundPlayChannelEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register",
+   "new": "net.fabricmc.fabric.api.client.networking.v1.ServerboundPlayChannelEvents$Register"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister",
+   "new": "net.fabricmc.fabric.api.client.networking.v1.ServerboundPlayChannelEvents$Unregister"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.particle.v1.FabricSpriteProvider",
+   "new": "net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry",
+   "new": "net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry$PendingParticleFactory",
+   "new": "net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents$AllowBlockDustTint",
+   "new": "net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents$AllowTerrainParticleTint"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.particle.v1.ParticleRendererRegistry",
+   "new": "net.fabricmc.fabric.api.client.particle.v1.ParticleGroupRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.AtlasSourceRegistry",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.ChunkSectionLayerMap"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK",
+   "new": "BlockColorRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.DrawItemStackOverlayCallback",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.RenderItemDecorationsCallback"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedEquipmentModelDataProvider",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry$TexturedArmorModelSetProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedModelDataProvider",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry$TexturedLayerDefinitionProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback$RegistrationHelper",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback$RegistrationHelper"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Context",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry$Context"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Factory",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry$Factory"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.AbstractWorldRenderContext",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.AbstractLevelRenderContext"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$AfterBlockOutlineExtraction",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$AfterBlockOutlineExtraction"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$AfterEntities",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$AfterEntities"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeBlockOutline",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$BeforeBlockOutline"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeEntities",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$BeforeEntities"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$BeforeTranslucent",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$BeforeTranslucent"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$DebugRender",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$DebugRender"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$EndExtraction",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$EndExtraction"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$EndMain",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$EndMain"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents$StartMain",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$StartMain"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldTerrainRenderContext",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.LevelTerrainRenderContext"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.client.rendering.v1.world.package-info",
+   "new": "net.fabricmc.fabric.api.client.rendering.v1.level.package-info"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.command.v2.FabricEntitySelectorReader",
+   "new": "net.fabricmc.fabric.api.command.v2.FabricEntitySelectorParser"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.FabricDataOutput",
+   "new": "net.fabricmc.fabric.api.datagen.v1.FabricPackOutput"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.loot.FabricBlockLootTableGenerator",
+   "new": "net.fabricmc.fabric.api.datagen.v1.loot.FabricBlockLootSubProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.loot.FabricEntityLootTableGenerator",
+   "new": "net.fabricmc.fabric.api.datagen.v1.loot.FabricEntityLootSubProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricEntityLootTableProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricEntityLootSubProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricLootTableProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricLootTableSubProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricProvidedTagBuilder",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagAppender"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$AliasGroupBuilder",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$AliasGroupBuilder"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$BlockEntityTypeTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$BlockEntityTypeTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$BlockTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$BlockTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$EntityTypeTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$EntityTypeTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$FabricValueLookupTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$FabricIntrinsicHolderTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$FluidTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$FluidTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider$ItemTagProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$ItemTagsProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider",
+   "new": "net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.datagen.v1.recipe.FabricRecipeExporter",
+   "new": "net.fabricmc.fabric.api.datagen.v1.recipe.FabricRecipeOutput"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents",
+   "new": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents$AfterEntityChange",
+   "new": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents$AfterEntityChange"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents$AfterPlayerChange",
+   "new": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents$AfterPlayerChange"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents$LevelTypeChange",
+   "new": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents$FullChunkStatusChange"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$EndWorldTick",
+   "new": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$EndLevelTick"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$StartWorldTick",
+   "new": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents$StartLevelTick"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents",
+   "new": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents$Load",
+   "new": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents$Load"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents$Unload",
+   "new": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents$Unload"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.gamerule.v1.FabricGameRuleVisitor",
+   "new": "net.fabricmc.fabric.api.gamerule.v1.FabricGameRuleTypeVisitor"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.item.v1.ComponentTooltipAppenderRegistry",
+   "new": "net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.item.v1.FabricItem$Settings",
+   "new": "net.fabricmc.fabric.api.item.v1.FabricItem$Properties"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries$1",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput$1"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents$ModifyEntries",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents$ModifyOutput"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents$ModifyEntriesAll",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents$ModifyOutputAll"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.itemgroup.v1.package-info",
+   "new": "net.fabricmc.fabric.api.creativetab.v1.package-info"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationNetworkHandler",
+   "new": "net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationPacketListenerImpl"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.PacketByteBufs",
+   "new": "net.fabricmc.fabric.api.networking.v1.FriendlyByteBufs"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents",
+   "new": "net.fabricmc.fabric.api.networking.v1.ClientboundConfigurationChannelEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Register",
+   "new": "net.fabricmc.fabric.api.networking.v1.ClientboundConfigurationChannelEvents$Register"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Unregister",
+   "new": "net.fabricmc.fabric.api.networking.v1.ClientboundConfigurationChannelEvents$Unregister"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents",
+   "new": "net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Register",
+   "new": "net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents$Register"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Unregister",
+   "new": "net.fabricmc.fabric.api.networking.v1.ClientboundPlayChannelEvents$Unregister"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.object.builder.v1.entity.FabricTrackedDataRegistry",
+   "new": "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.object.builder.v1.world.poi.PointOfInterestHelper",
+   "new": "net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.particle.v1.FabricBlockStateParticleEffect",
+   "new": "net.fabricmc.fabric.api.particle.v1.FabricBlockParticleOption"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager",
+   "new": "net.fabricmc.fabric.api.recipe.v1.FabricRecipeAccess"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.recipe.v1.FabricServerRecipeManager",
+   "new": "net.fabricmc.fabric.api.recipe.v1.FabricRecipeManager"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.CompostingChanceRegistry",
+   "new": "net.fabricmc.fabric.api.registry.CompostableRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder",
+   "new": "net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder$BuildCallback",
+   "new": "net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder$BuildCallback"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.FuelRegistryEvents",
+   "new": "net.fabricmc.fabric.api.registry.FuelValueEvents"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.FuelRegistryEvents$BuildCallback",
+   "new": "net.fabricmc.fabric.api.registry.FuelValueEvents$BuildCallback"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.FuelRegistryEvents$Context",
+   "new": "net.fabricmc.fabric.api.registry.FuelValueEvents$Context"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.FuelRegistryEvents$ExclusionsCallback",
+   "new": "net.fabricmc.fabric.api.registry.FuelValueEvents$ExclusionsCallback"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry",
+   "new": "net.fabricmc.fabric.api.registry.LandPathTypeRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$DynamicPathNodeTypeProvider",
+   "new": "net.fabricmc.fabric.api.registry.LandPathTypeRegistry$DynamicPathTypeProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider",
+   "new": "net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$StaticPathNodeTypeProvider",
+   "new": "net.fabricmc.fabric.api.registry.LandPathTypeRegistry$StaticPathTypeProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.registry.SculkSensorFrequencyRegistry",
+   "new": "net.fabricmc.fabric.api.registry.VibrationFrequencyRegistry"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.FabricBlockModels",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.FabricBlockModelShaper"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.MeshBakedGeometry",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.MeshQuadCollection"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.ModelBakeSettingsHelper",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.ModelStateHelper"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.ModelBakeSettingsHelper$1",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.ModelStateHelper$1"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.ModelBakeSettingsHelper$2",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.ModelStateHelper$2"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.ModelBakeSettingsHelper$3",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.ModelStateHelper$3"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.model.ModelBakeSettingsHelper$4",
+   "new": "net.fabricmc.fabric.api.renderer.v1.model.ModelStateHelper$4"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.render.BlockVertexConsumerProvider",
+   "new": "net.fabricmc.fabric.api.renderer.v1.render.BlockMultiBufferSource"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.render.FabricBlockModelRenderer",
+   "new": "net.fabricmc.fabric.api.renderer.v1.render.FabricModelBlockRenderer"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.render.FabricBlockRenderManager",
+   "new": "net.fabricmc.fabric.api.renderer.v1.render.FabricBlockRenderDispatcher"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.render.FabricRenderCommandQueue",
+   "new": "net.fabricmc.fabric.api.renderer.v1.render.FabricOrderedSubmitNodeCollector"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.render.RenderLayerHelper",
+   "new": "net.fabricmc.fabric.api.renderer.v1.render.ChunkSectionLayerHelper"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.render.RenderLayerHelper$1",
+   "new": "net.fabricmc.fabric.api.renderer.v1.render.ChunkSectionLayerHelper$1"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.sprite.FabricErrorCollectingSpriteGetter",
+   "new": "net.fabricmc.fabric.api.renderer.v1.sprite.FabricSpriteGetter"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.sprite.FabricSpriteAtlasTexture",
+   "new": "net.fabricmc.fabric.api.renderer.v1.sprite.FabricPreparations"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.renderer.v1.sprite.FabricStitchResult",
+   "new": "net.fabricmc.fabric.api.renderer.v1.sprite.FabricTextureAtlas"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.resource.v1.reloader.SimpleResourceReloader",
+   "new": "net.fabricmc.fabric.api.resource.v1.reloader.SimpleReloadListener"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory",
+   "new": "net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType",
+   "new": "net.fabricmc.fabric.api.menu.v1.ExtendedMenuType"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType$ExtendedFactory",
+   "new": "net.fabricmc.fabric.api.menu.v1.ExtendedMenuType$ExtendedFactory"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.screenhandler.v1.FabricScreenHandlerFactory",
+   "new": "net.fabricmc.fabric.api.menu.v1.FabricMenuProvider"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.screenhandler.v1.package-info",
+   "new": "net.fabricmc.fabric.api.menu.v1.package-info"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.serialization.v1.view.FabricReadView",
+   "new": "net.fabricmc.fabric.api.serialization.v1.value.FabricValueInput"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.serialization.v1.view.FabricWriteView",
+   "new": "net.fabricmc.fabric.api.serialization.v1.value.FabricValueOutput"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.serialization.v1.view.package-info",
+   "new": "net.fabricmc.fabric.api.serialization.v1.value.package-info"
+  },
+  {
+   "old": "net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage",
+   "new": "net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage"
+  }
+ ],
+ "memberRenames": [
+  {
+   "class": "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext",
+   "members": [
+    {
+     "old": "getSpawnSettings",
+     "new": "getMobSpawnSettings"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$EffectsContext",
+   "members": [
+    {
+     "old": "setFoliageColor",
+     "new": "setFoliageColorOverride"
+    },
+    {
+     "old": "clearFoliageColor",
+     "new": "clearFoliageColorOverride"
+    },
+    {
+     "old": "setDryFoliageColor",
+     "new": "setDryFoliageColorOverride"
+    },
+    {
+     "old": "clearDryFoliageColor",
+     "new": "clearDryFoliageColorOverride"
+    },
+    {
+     "old": "setGrassColor",
+     "new": "setGrassColorOverride"
+    },
+    {
+     "old": "clearGrassColor",
+     "new": "clearGrassColorOverride"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$SpawnSettingsContext",
+   "members": [
+    {
+     "old": "setCreatureSpawnProbability",
+     "new": "setCreatureGenerationProbability"
+    },
+    {
+     "old": "getSpawnEntries",
+     "new": "getMobs"
+    },
+    {
+     "old": "setSpawnCost",
+     "new": "addMobCharge"
+    },
+    {
+     "old": "clearSpawnCost",
+     "new": "clearMobCharge"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext",
+   "members": [
+    {
+     "old": "getBiomeRegistryEntry",
+     "new": "getBiomeHolder"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource",
+   "members": [
+    {
+     "old": "getWorld",
+     "new": "getLevel"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder",
+   "members": [
+    {
+     "old": "category",
+     "new": "source"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents",
+   "members": [
+    {
+     "old": "START_WORLD_TICK",
+     "new": "START_LEVEL_TICK"
+    },
+    {
+     "old": "END_WORLD_TICK",
+     "new": "END_LEVEL_TICK"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents",
+   "members": [
+    {
+     "old": "AFTER_CLIENT_WORLD_CHANGE",
+     "new": "AFTER_CLIENT_LEVEL_CHANGE"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents$AfterClientWorldChange",
+   "members": [
+    {
+     "old": "afterWorldChange",
+     "new": "afterLevelChange"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.itemgroup.v1.FabricCreativeInventoryScreen",
+   "members": [
+    {
+     "old": "getItemGroupsOnPage",
+     "new": "getTabsOnPage"
+    },
+    {
+     "old": "getSelectedItemGroup",
+     "new": "getSelectedTab"
+    },
+    {
+     "old": "setSelectedItemGroup",
+     "new": "setSelectedTab"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper",
+   "members": [
+    {
+     "old": "registerKeyBinding",
+     "new": "registerKeyMapping"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeItem$Context",
+   "members": [
+    {
+     "old": "bakeContext",
+     "new": "bakingContext"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeItem$Context",
+   "members": [
+    {
+     "old": "bakeContext",
+     "new": "bakingContext"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$Context",
+   "members": [
+    {
+     "old": "networkHandler",
+     "new": "packetListener"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking",
+   "members": [
+    {
+     "old": "createC2SPacket",
+     "new": "createServerboundPacket"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents",
+   "members": [
+    {
+     "old": "ALLOW_BLOCK_DUST_TINT",
+     "new": "ALLOW_TERRAIN_PARTICLE_TINT"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.particle.v1.ParticleRenderEvents$AllowBlockDustTint",
+   "members": [
+    {
+     "old": "allowBlockDustTint",
+     "new": "allowTerrainParticleTint"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.particle.v1.ParticleRendererRegistry",
+   "members": [
+    {
+     "old": "getParticleTextureSheet",
+     "new": "getParticleRenderType"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.DrawItemStackOverlayCallback",
+   "members": [
+    {
+     "old": "onDrawItemStackOverlay",
+     "new": "onRenderItemDecorations"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry",
+   "members": [
+    {
+     "old": "registerEquipmentModelLayers",
+     "new": "registerArmorModelLayers"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedEquipmentModelDataProvider",
+   "members": [
+    {
+     "old": "createEquipmentModelData",
+     "new": "createArmorModelSet"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry$TexturedModelDataProvider",
+   "members": [
+    {
+     "old": "createModelData",
+     "new": "createLayerDefinition"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback",
+   "members": [
+    {
+     "old": "registerRenderers",
+     "new": "registerLayers"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Context",
+   "members": [
+    {
+     "old": "vertexConsumers",
+     "new": "bufferSource"
+    },
+    {
+     "old": "client",
+     "new": "minecraft"
+    },
+    {
+     "old": "orderedRenderCommandQueue",
+     "new": "submitNodeCollector"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Factory",
+   "members": [
+    {
+     "old": "createSpecialRenderer",
+     "new": "createRenderer"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback",
+   "members": [
+    {
+     "old": "getComponent",
+     "new": "getClientComponent"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements",
+   "members": [
+    {
+     "old": "STATUS_EFFECTS",
+     "new": "MOB_EFFECTS"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.world.AbstractWorldRenderContext",
+   "members": [
+    {
+     "old": "worldRenderer",
+     "new": "levelRenderer"
+    },
+    {
+     "old": "worldState",
+     "new": "levelState"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext",
+   "members": [
+    {
+     "old": "world",
+     "new": "level"
+    },
+    {
+     "old": "tickCounter",
+     "new": "deltaTracker"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext",
+   "members": [
+    {
+     "old": "commandQueue",
+     "new": "submitNodeCollector"
+    },
+    {
+     "old": "matrices",
+     "new": "poseStack"
+    },
+    {
+     "old": "consumers",
+     "new": "bufferSource"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.rendering.v1.world.WorldTerrainRenderContext",
+   "members": [
+    {
+     "old": "sectionState",
+     "new": "sectionsToRender"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.client.screen.v1.Screens",
+   "members": [
+    {
+     "old": "getButtons",
+     "new": "getWidgets"
+    },
+    {
+     "old": "getTextRenderer",
+     "new": "getFont"
+    },
+    {
+     "old": "getClient",
+     "new": "getMinecraft"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider",
+   "members": [
+    {
+     "old": "pathResolver",
+     "new": "pathProvider"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider",
+   "members": [
+    {
+     "old": "registryLookupFuture",
+     "new": "registriesFuture"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider",
+   "members": [
+    {
+     "old": "pathResolver",
+     "new": "pathProvider"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider",
+   "members": [
+    {
+     "old": "writeRegistryEntries",
+     "new": "writeHolders"
+    },
+    {
+     "old": "lambda$writeRegistryEntries$0",
+     "new": "lambda$writeHolders$0"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider$RegistryEntries",
+   "members": [
+    {
+     "old": "entries",
+     "new": "resources"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricEntityLootTableProvider",
+   "members": [
+    {
+     "old": "registryLookupFuture",
+     "new": "registriesFuture"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider",
+   "members": [
+    {
+     "old": "dataOutput",
+     "new": "packOutput"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider",
+   "members": [
+    {
+     "old": "registryLookup",
+     "new": "registryLookupFuture"
+    },
+    {
+     "old": "contextType",
+     "new": "contextParamSet"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents",
+   "members": [
+    {
+     "old": "AFTER_ENTITY_CHANGE_WORLD",
+     "new": "AFTER_ENTITY_CHANGE_LEVEL"
+    },
+    {
+     "old": "AFTER_PLAYER_CHANGE_WORLD",
+     "new": "AFTER_PLAYER_CHANGE_LEVEL"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents$AfterEntityChange",
+   "members": [
+    {
+     "old": "afterChangeWorld",
+     "new": "afterChangeLevel"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents$AfterPlayerChange",
+   "members": [
+    {
+     "old": "afterChangeWorld",
+     "new": "afterChangeLevel"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents",
+   "members": [
+    {
+     "old": "CHUNK_LEVEL_TYPE_CHANGE",
+     "new": "FULL_CHUNK_STATUS_CHANGE"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents$LevelTypeChange",
+   "members": [
+    {
+     "old": "onChunkLevelTypeChange",
+     "new": "onFullChunkStatusChange"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents",
+   "members": [
+    {
+     "old": "START_WORLD_TICK",
+     "new": "START_LEVEL_TICK"
+    },
+    {
+     "old": "END_WORLD_TICK",
+     "new": "END_LEVEL_TICK"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents$Load",
+   "members": [
+    {
+     "old": "onWorldLoad",
+     "new": "onLevelLoad"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents$Unload",
+   "members": [
+    {
+     "old": "onWorldUnload",
+     "new": "onLevelUnload"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.registry.DynamicRegistryView",
+   "members": [
+    {
+     "old": "asDynamicRegistryManager",
+     "new": "asRegistryAccess"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder",
+   "members": [
+    {
+     "old": "createSimple",
+     "new": "create"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.item.v1.CustomDamageHandler",
+   "members": [
+    {
+     "old": "damage",
+     "new": "hurtAndBreak"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.item.v1.EquipmentSlotProvider",
+   "members": [
+    {
+     "old": "getPreferredEquipmentSlot",
+     "new": "getEquipmentSlotForItem"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.item.v1.FabricItem",
+   "members": [
+    {
+     "old": "getRecipeRemainder",
+     "new": "getCraftingRemainder"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.item.v1.FabricItemStack",
+   "members": [
+    {
+     "old": "getRecipeRemainder",
+     "new": "getCraftingRemainder"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries",
+   "members": [
+    {
+     "old": "addAfter",
+     "new": "insertAfter"
+    },
+    {
+     "old": "addBefore",
+     "new": "insertBefore"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents$ModifyEntries",
+   "members": [
+    {
+     "old": "modifyEntries",
+     "new": "modifyOutput"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents$ModifyEntriesAll",
+   "members": [
+    {
+     "old": "modifyEntries",
+     "new": "modifyOutput"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache",
+   "members": [
+    {
+     "old": "getWorld",
+     "new": "getLevel"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.loot.v3.FabricLootPoolBuilder",
+   "members": [
+    {
+     "old": "with",
+     "new": "add"
+    },
+    {
+     "old": "conditionally",
+     "new": "when"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.networking.v1.PacketByteBufs",
+   "members": [
+    {
+     "old": "EMPTY_PACKET_BYTE_BUF",
+     "new": "EMPTY_FRIENDLY_BYTE_BUF"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry",
+   "members": [
+    {
+     "old": "configurationC2S",
+     "new": "serverboundConfiguration"
+    },
+    {
+     "old": "configurationS2C",
+     "new": "clientboundConfiguration"
+    },
+    {
+     "old": "playC2S",
+     "new": "serverboundPlay"
+    },
+    {
+     "old": "playS2C",
+     "new": "clientboundPlay"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.networking.v1.PlayerLookup",
+   "members": [
+    {
+     "old": "world",
+     "new": "level"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking",
+   "members": [
+    {
+     "old": "createS2CPacket",
+     "new": "createClientboundPacket"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$Context",
+   "members": [
+    {
+     "old": "networkHandler",
+     "new": "packetListener"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking",
+   "members": [
+    {
+     "old": "createS2CPacket",
+     "new": "createClientboundPacket"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType",
+   "members": [
+    {
+     "old": "addSupportedBlock",
+     "new": "addValidBlock"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType$Builder$Mob",
+   "members": [
+    {
+     "old": "spawnRestriction",
+     "new": "spawnPlacement"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder$Living",
+   "members": [
+    {
+     "old": "spawnGroup",
+     "new": "mobCategory"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient",
+   "members": [
+    {
+     "old": "getMatchingItems",
+     "new": "items"
+    },
+    {
+     "old": "toDisplay",
+     "new": "display"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer",
+   "members": [
+    {
+     "old": "getPacketCodec",
+     "new": "getStreamCodec"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$DynamicPathNodeTypeProvider",
+   "members": [
+    {
+     "old": "getPathNodeType",
+     "new": "getPathType"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$StaticPathNodeTypeProvider",
+   "members": [
+    {
+     "old": "getPathNodeType",
+     "new": "getPathType"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry",
+   "members": [
+    {
+     "old": "registerOxidizableBlockPair",
+     "new": "registerNextStage"
+    },
+    {
+     "old": "registerWaxableBlockPair",
+     "new": "registerWaxable"
+    },
+    {
+     "old": "registerCopperBlockSet",
+     "new": "registerWeatheringCopperBlocks"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.registry.VillagerInteractionRegistries",
+   "members": [
+    {
+     "old": "registerCollectable",
+     "new": "registerGatherableItem"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.renderer.v1.mesh.MutableQuadView",
+   "members": [
+    {
+     "old": "renderLayer",
+     "new": "chunkLayer"
+    },
+    {
+     "old": "glint",
+     "new": "foilType"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter",
+   "members": [
+    {
+     "old": "renderLayer",
+     "new": "chunkLayer"
+    },
+    {
+     "old": "glint",
+     "new": "foilType"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.renderer.v1.mesh.QuadView",
+   "members": [
+    {
+     "old": "renderLayer",
+     "new": "chunkLayer"
+    },
+    {
+     "old": "glint",
+     "new": "foilType"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.renderer.v1.model.FabricBlockModels",
+   "members": [
+    {
+     "old": "getModelParticleSprite",
+     "new": "getParticleIcon"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.renderer.v1.model.FabricBlockStateModel",
+   "members": [
+    {
+     "old": "particleSprite",
+     "new": "particleIcon"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.resource.v1.DataResourceLoader",
+   "members": [
+    {
+     "old": "registerReloader",
+     "new": "registerReloadListener"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys$Client",
+   "members": [
+    {
+     "old": "BLOCK_ENTITY_RENDERERS",
+     "new": "BLOCK_ENTITY_RENDER_DISPATCHER"
+    },
+    {
+     "old": "BLOCK_RENDER_MANAGER",
+     "new": "BLOCK_RENDER_DISPATCHER"
+    },
+    {
+     "old": "CLOUD_CELLS",
+     "new": "CLOUD_RENDERER"
+    },
+    {
+     "old": "EQUIPMENT_MODELS",
+     "new": "EQUIPMENT_ASSETS"
+    },
+    {
+     "old": "ENTITY_RENDERERS",
+     "new": "ENTITY_RENDER_DISPATCHER"
+    },
+    {
+     "old": "DRY_FOLIAGE_COLORMAP",
+     "new": "DRY_FOLIAGE_COLOR"
+    },
+    {
+     "old": "FOLIAGE_COLORMAP",
+     "new": "FOLIAGE_COLOR"
+    },
+    {
+     "old": "GRASS_COLORMAP",
+     "new": "GRASS_COLOR"
+    },
+    {
+     "old": "WAYPOINT_STYLE_ASSETS",
+     "new": "WAYPOINT_STYLE"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.serialization.v1.view.FabricReadView",
+   "members": [
+    {
+     "old": "keys",
+     "new": "keySet"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant",
+   "members": [
+    {
+     "old": "getRegistryEntry",
+     "new": "typeHolder"
+    },
+    {
+     "old": "withComponentChanges",
+     "new": "withComponents"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler",
+   "members": [
+    {
+     "old": "getLuminance",
+     "new": "getLightEmission"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage",
+   "members": [
+    {
+     "old": "readData",
+     "new": "readValue"
+    },
+    {
+     "old": "writeData",
+     "new": "writeValue"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.item.ItemVariant",
+   "members": [
+    {
+     "old": "getRegistryEntry",
+     "new": "typeHolder"
+    },
+    {
+     "old": "withComponentChanges",
+     "new": "withComponents"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.item.base.SingleItemStorage",
+   "members": [
+    {
+     "old": "readData",
+     "new": "readValue"
+    },
+    {
+     "old": "writeData",
+     "new": "writeValue"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil",
+   "members": [
+    {
+     "old": "calculateComparatorOutput",
+     "new": "getRedstoneSignal"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.storage.TransferVariant",
+   "members": [
+    {
+     "old": "getComponents",
+     "new": "getComponentsPatch"
+    },
+    {
+     "old": "getComponentMap",
+     "new": "getComponents"
+    },
+    {
+     "old": "withComponentChanges",
+     "new": "withComponents"
+    }
+   ]
+  },
+  {
+   "class": "net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage",
+   "members": [
+    {
+     "old": "readData",
+     "new": "readValue"
+    },
+    {
+     "old": "writeData",
+     "new": "writeValue"
+    }
+   ]
+  }
+ ]
+}
