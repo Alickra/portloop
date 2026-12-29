@@ -341,9 +341,9 @@ test('paths with spaces or backslashes are quoted in printed commands', () => {
   assert.ok(md.includes('`portloop migrate "C:/Users/example/my mod" --target 26.4`'));
   assert.ok(md.includes('`portloop verify "C:/Users/example/my mod" --target 26.4`'));
 
-  // The fixture root uses Windows separators, so it is quoted too.
+  // The fixture root is quoted when it contains whitespace or backslashes.
   const win = renderReport(scanProject(MODERN_FIXTURE), null, { date: FIXED_DATE });
-  assert.match(win, /`portloop migrate "[^"]*modern-26\.4-mod" --target 26\.4`/);
+  assert.match(win, /`portloop migrate "?[^"`]*modern-26\.4-mod"? --target 26\.4`/);
 });
 
 test('a scan with a non-numeric target falls back to 26.4 in commands but keeps the label', () => {

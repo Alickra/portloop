@@ -39,10 +39,14 @@ test.after(() => {
   }
 });
 
-function writeWrapper(dir, name = 'gradlew.bat', content = '@echo off\r\n') {
+function defaultWrapperName() {
+  return process.platform === 'win32' ? 'gradlew.bat' : 'gradlew';
+}
+
+function writeWrapper(dir, name = defaultWrapperName(), content = '@echo off\r\n') {
   const file = path.join(dir, name);
   fs.writeFileSync(file, content);
-  if (name === 'gradlew') fs.chmodSync(file, 0o755);
+  if (!/\.(bat|cmd)$/i.test(name)) fs.chmodSync(file, 0o755);
   return file;
 }
 
@@ -108,7 +112,7 @@ function makeFakeSpawn(behavior) {
 }
 
 /** Temp project with a wrapper, so detection succeeds without PATH lookups. */
-function projectWithWrapper(wrapperName = 'gradlew.bat') {
+function projectWithWrapper(wrapperName = defaultWrapperName()) {
   const dir = makeTempDir();
   const wrapper = writeWrapper(dir, wrapperName);
   return { dir, wrapper };
@@ -122,18 +126,20 @@ function stepNames(result) {
 // Detection
 // ---------------------------------------------------------------------------
 
-test('findGradle: prefers gradlew.bat, then gradlew, in the project root', () => {
+test('findGradle: prefers gradlew.bat on win32 and gradlew on POSIX, in the project root', () => {
   const dir = makeTempDir();
-  assert.equal(findGradle({ root: dir, env: {} }), null);
+  assert.equal(findGradle({ root: dir, env: {}, platform: 'win32' }), null);
+  assert.equal(findGradle({ root: dir, env: {}, platform: 'linux' }), null);
 
   const bat = writeWrapper(dir, 'gradlew.bat');
-  assert.deepEqual(findGradle({ root: dir, env: {} }), { command: bat, source: 'wrapper:gradlew.bat' });
+  assert.deepEqual(findGradle({ root: dir, env: {}, platform: 'win32' }), { command: bat, source: 'wrapper:gradlew.bat' });
 
   const sh = writeWrapper(dir, 'gradlew');
-  assert.equal(findGradle({ root: dir, env: {} }).command, bat, 'gradlew.bat wins over gradlew');
+  assert.equal(findGradle({ root: dir, env: {}, platform: 'win32' }).command, bat, 'gradlew.bat wins over gradlew on win32');
+  assert.equal(findGradle({ root: dir, env: {}, platform: 'linux' }).command, sh, 'gradlew wins on POSIX');
 
   fs.rmSync(bat);
-  assert.deepEqual(findGradle({ root: dir, env: {} }), { command: sh, source: 'wrapper:gradlew' });
+  assert.deepEqual(findGradle({ root: dir, env: {}, platform: 'win32' }), { command: sh, source: 'wrapper:gradlew' });
 });
 
 test('findGradle: falls back to gradle on PATH (Windows PATHEXT / POSIX)', () => {
@@ -587,7 +593,7 @@ test('windows .bat: EINVAL on the retry is not retried forever', async () => {
 });
 
 test('windows .bat: an ENOENT error does not trigger the cmd.exe retry', async () => {
-  const { dir } = projectWithWrapper();
+  const { dir } = projectWithWrapper('gradlew.bat');
   const enoent = Object.assign(new Error('spawn ENOENT'), { code: 'ENOENT' });
   const { spawnImpl, calls } = makeFakeSpawn(() => ({ emitError: enoent }));
   const result = await verifyProject(dir, { spawnImpl, env: {}, platform: 'win32' });
