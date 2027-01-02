@@ -51,15 +51,15 @@ test('integration: migrate reduces scan errors sharply and leaves a manual list'
   const result = await migrateProject(dir, { target: '26.4' });
   assert.equal(result.ok, true);
   assert.ok(result.filesChanged.length >= 5, `filesChanged=${result.filesChanged.length}`);
-  assert.ok(result.manual.length >= 5, `manual=${result.manual.length}`);
+  assert.ok(result.manual.length >= 1, `manual=${result.manual.length}`);
 
   const after = scanProject(dir, { target: '26.4' });
   assert.ok(after.counts.error < before.counts.error, `after ${after.counts.error} !< before ${before.counts.error}`);
-  // every remaining error should be a manual Yarn-era vanilla name (PL017);
-  // manual also lists a couple of items scan does not flag (MinecraftServer, getRegistryKey)
+  // Import-bound Yarn-era vanilla classes are now renamed automatically; only
+  // member-level work that no class table can prove stays in the manual list.
   const remaining = after.issues.filter((i) => i.severity === 'error');
-  assert.ok(remaining.every((i) => i.id === 'PL017'), `unexpected remaining: ${remaining.map((i) => i.id).join(',')}`);
-  assert.ok(result.manual.length >= remaining.length, `manual ${result.manual.length} < remaining ${remaining.length}`);
+  assert.equal(remaining.length, 0, `unexpected remaining: ${remaining.map((i) => i.id).join(',')}`);
+  assert.ok(result.manual.some((item) => item.reason.includes('getRegistryKey')));
 });
 
 test('integration: migrate is idempotent on a migrated copy', async () => {

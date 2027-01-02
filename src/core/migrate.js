@@ -31,6 +31,7 @@ import {
   recommendedJava,
 } from './versions.js';
 import { loadProject, tryReadText } from './project.js';
+import { YARN_VANILLA_CLASS_RENAMES } from './vanilla-renames.js';
 
 /* ------------------------------------------------------------------ */
 /* Rename dataset tables                                               */
@@ -201,7 +202,6 @@ const RENAMES = buildRenameTables(RENAME_DATA);
 /** Yarn-era vanilla simple names that need a manual Mojang-mapping pass. */
 const YARN_ERA_NAMES = new Set([
   'MinecraftClient',
-  'MinecraftServer',
   'ItemGroup',
   'ItemStack',
   'Items',
@@ -441,6 +441,95 @@ function renamePhase(text, map) {
   }
   if (edits.length === 0) return { text, matches: [] };
   return { text: applyEdits(text, edits), matches: edits };
+}
+
+/* ------------------------------------------------------------------ */
+/* Yarn-era vanilla class renames (safe, import-bound)                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Collect simple-name -> fully-qualified-name bindings from Java imports.
+ * Static imports bind a member, not a type, so they are ignored; comments and
+ * string literals must already be masked by the caller.
+ */
+function collectJavaImports(maskedText) {
+  const imports = new Map();
+  const re = /^[ \t]*import[ \t]+(static[ \t]+)?([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+)[ \t]*;/gm;
+  let m;
+  while ((m = re.exec(maskedText)) !== null) {
+    if (m[1]) continue;
+    const fqn = m[2];
+    imports.set(fqn.slice(fqn.lastIndexOf('.') + 1), fqn);
+  }
+  return imports;
+}
+
+/** Simple type names declared in this source (class/interface/enum/record). */
+function collectDeclaredTypes(maskedText) {
+  const names = new Set();
+  const re = /\b(?:class|interface|enum|record)\s+([A-Za-z_$][\w$]*)/g;
+  let m;
+  while ((m = re.exec(maskedText)) !== null) names.add(m[1]);
+  return names;
+}
+
+/**
+ * Rewrite Yarn-era vanilla class names to their Mojang-mapped 26.x names.
+ *
+ * Fully-qualified names (including imports) are rewritten directly. Simple
+ * names are only rewritten when this file imports the old class and the new
+ * simple name is not already bound by another import or a local type; anything
+ * ambiguous is reported in `manual` instead of guessed. Comments and strings
+ * are masked, and member/constant renames stay manual (they need an owning
+ * class proof that a class-name table cannot provide).
+ */
+function renameYarnVanilla(cur, rel, changes, manual) {
+  const masked = maskJava(cur);
+  const imports = collectJavaImports(masked);
+  const declared = collectDeclaredTypes(masked);
+
+  const fqnMap = new Map();
+  const simpleMap = new Map();
+  for (const [oldFqn, newFqn] of YARN_VANILLA_CLASS_RENAMES) {
+    const oldSimple = oldFqn.slice(oldFqn.lastIndexOf('.') + 1);
+    const newSimple = newFqn.slice(newFqn.lastIndexOf('.') + 1);
+    const imported = imports.get(oldSimple) === oldFqn;
+    const targetTaken = declared.has(newSimple)
+      || [...imports].some(([simple, fqn]) => simple === newSimple && fqn !== oldFqn);
+    if (imported && targetTaken) {
+      manual.push({
+        file: rel,
+        reason: `Yarn-era vanilla class ${oldFqn} maps to ${newFqn}, but ${newSimple} is already bound in this file; rename it manually.`,
+      });
+      continue;
+    }
+    fqnMap.set(oldFqn, newFqn);
+    if (imported && oldSimple !== newSimple) simpleMap.set(oldSimple, newSimple);
+  }
+
+  const fqnRes = renamePhase(cur, fqnMap);
+  for (const match of fqnRes.matches) {
+    changes.push({
+      kind: 'java',
+      line: match.line,
+      description: `Rename ${match.oldText} -> ${match.newText} (Yarn-era vanilla class)`,
+    });
+  }
+  let next = fqnRes.text;
+
+  if (simpleMap.size > 0) {
+    const simpleRes = renamePhase(next, simpleMap);
+    for (const match of simpleRes.matches) {
+      changes.push({
+        kind: 'java',
+        line: match.line,
+        description: `Rename ${match.oldText} -> ${match.newText} (Yarn-era vanilla class)`,
+      });
+    }
+    next = simpleRes.text;
+  }
+
+  return next;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1003,6 +1092,8 @@ function detectJavaManual(rel, text, ctx) {
 function transformJava(rel, text, ctx) {
   let cur = text;
   const changes = [];
+  const manual = [];
+  cur = renameYarnVanilla(cur, rel, changes, manual);
   const phases = [RENAMES.fqnMap, RENAMES.nestedMap, RENAMES.simpleMap, RENAMES.memberMap];
   for (const map of phases) {
     const res = renamePhase(cur, map);
@@ -1016,7 +1107,8 @@ function transformJava(rel, text, ctx) {
     }
     cur = res.text;
   }
-  const manual = detectJavaManual(rel, cur, ctx);
+  manual.push(...detectJavaManual(rel, cur, ctx));
+  manual.sort((a, b) => (a.line ?? 0) - (b.line ?? 0) || String(a.reason).localeCompare(String(b.reason)));
   return { text: cur, changes, manual };
 }
 

@@ -27,7 +27,7 @@ Or install the binary: `npm link` → `portloop scan .`
 | Command | What it does |
 |---|---|
 | `portloop scan <dir> [--target 26.4] [--json]` | Read-only audit: build script, mappings, Java 25, Gradle wrapper, Loader, Fabric API renames in source, mixin compatibility level, access widener header, raw OpenGL, mod metadata. Exit 1 when errors exist. |
-| `portloop migrate <dir> [--target 26.4] [--dry-run] [--json]` | Applies the mechanical 26.x migration: `fabric-loom` plugin id, drops Yarn, `modImplementation`→`implementation`, `remapJar`→`jar`, Java 25, Gradle/Loader/Loom/Fabric API versions, `fabric.mod.json` deps, mixin `JAVA_25`, access widener `official`, safe Fabric API renames. Idempotent, atomic writes. Anything unsafe is listed under `manual` — no silent guesses. |
+| `portloop migrate <dir> [--target 26.4] [--dry-run] [--json]` | Applies the mechanical 26.x migration: `fabric-loom` plugin id, drops Yarn, `modImplementation`→`implementation`, `remapJar`→`jar`, Java 25, Gradle/Loader/Loom/Fabric API versions, `fabric.mod.json` deps, mixin `JAVA_25`, access widener `official`, safe Fabric API renames, and safe Yarn-era vanilla class renames. Idempotent, atomic writes. Anything unsafe is listed under `manual` — no silent guesses. |
 | `portloop report <dir> [--out <file>]` | Markdown migration report: project table, issues by severity with file:line, changes applied, manual checklist, next steps. |
 | `portloop verify <dir> [--skip-build] [--run-gametest] [--timeout 600]` | Runs `<gradlew> build` (and optionally `runGameTest`) headless, then triages failures to file:line: compile, dependency, mixin, Java version, network, test. |
 | `portloop mcp` | Starts a stdio MCP server exposing `portloop_scan`, `portloop_migrate`, `portloop_verify`, `portloop_report` to coding agents. |
@@ -47,10 +47,11 @@ Or install the binary: `npm link` → `portloop scan .`
 - Mixin config `compatibilityLevel: JAVA_21` → `JAVA_25`
 - Access widener header `named` → `official`
 - Fabric API 26.1 renames from the official porting guide: 140 class renames + 139 member renames, applied only where the owning class is unambiguous
+- Yarn-era vanilla classes → Mojang-mapped 26.x names from the shared 33-class table: imports and fully-qualified names are rewritten directly; simple names only when the file imports the old class and the new simple name is not already bound (otherwise the class is left for `manual`)
 
 ## What it leaves to you (manual checklist)
 
-- Yarn-era vanilla names (`MinecraftClient`, `ItemGroup`, `Identifier`, `ServerWorld`, `Text`, …) — no mapping table ships in-repo for these
+- Yarn-era vanilla member/field names (e.g. `world.getRegistryKey()`, `mc.world`) and class uses under wildcard/static imports — the class table cannot prove those
 - Raw OpenGL / LWJGL calls when targeting 26.2+ (migrate to Blaze3D)
 - Removed Fabric API modules (`fabric-convention-tags-v1`, `fabric-loot-api-v2`, `HudRenderCallback`)
 - Mixin-heavy code where a rename cannot be proven safe
@@ -86,6 +87,7 @@ src/core/versions.js   version KB (Loom/Gradle/Loader/Java/Fabric API per MC ver
 src/core/project.js    project reader (gradle, wrapper, mod.json, sources)
 src/core/scan.js       read-only audit
 src/core/migrate.js    migration engine + manual checklist
+src/core/vanilla-renames.js  shared Yarn-era vanilla class table (scan PL017 + migrate)
 src/core/report.js     markdown report
 src/core/verify.js     gradle runner
 src/core/triage.js     failure classification
@@ -96,15 +98,17 @@ fixtures/              legacy 1.21.11 and modern 26.4 reference mods
 
 Design contract: [docs/ARCH.md](docs/ARCH.md). Video production brief: [docs/FlovaKoda-宣传视频制作单.md](docs/FlovaKoda-宣传视频制作单.md).
 
-## Verified on 2026-12-29
+## Verified
+
+Test, scan and migrate numbers below were re-run on 2027-01-02; the real-Gradle rows are from the 2026-12-29 verification (Gradle 9.8.0 + Temurin JDK 25.0.5.1).
 
 | Check | Result |
 |---|---|
-| `npm test` (166 tests, offline) | 166 pass, 0 fail |
+| `npm test` (167 tests, offline) | 167 pass, 0 fail |
 | `scan fixtures/modern-26.4-mod` | `ok: true`, 0 errors / 0 warnings |
 | `scan fixtures/legacy-1.21-mod` | `ok: false`, 32 errors / 5 warnings |
-| `migrate` on a legacy copy | 29 changes in 8 files; 12 manual follow-ups |
-| `scan` after `migrate` | 32 → 10 errors (remaining 10 are all `PL017` Yarn vanilla names, listed in `manual`) |
+| `migrate` on a legacy copy | 49 changes in 9 files; 1 manual follow-up (`world.getRegistryKey()`) |
+| `scan` after `migrate` | 32 → 0 errors |
 | Real Gradle 9.8.0 + Temurin JDK 25.0.5.1 build of `fixtures/modern-26.4-mod` | `BUILD SUCCESSFUL`, `modern-mod-1.0.0.jar` produced |
 | `verify` on the 26.4 fixture (warm cache) | `detect` + `build` PASS in ~9.4 s |
 | `verify` on a migrated legacy copy | FAIL → triaged as `dependency` (stale `modmenu:11.0.3` for 1.21.x) with coordinates listed |
@@ -121,6 +125,7 @@ Design contract: [docs/ARCH.md](docs/ARCH.md). Video production brief: [docs/Flo
 - Loom is pinned to the actual published patch versions from `maven.fabricmc.net` (26.4 → 1.19.7, 26.3/26.2 → 1.17.21, 26.1 → 1.15.5, 1.21.11 → 1.14.10), not the minor version named in blog posts
 - `verify` runs your Gradle build; the first run downloads Gradle/Minecraft dependencies
 - `verify` requires JDK 25 for 26.x targets (26.1+ requires Java 25 minimum)
+- The Yarn→Mojmap helper table covers 33 class renames only; member renames and wildcard/static-import class uses stay in `manual` by design
 - PortLoop does not guarantee a 100% automatic port — it removes the mechanical work and tells you exactly what is left
 
 ## License

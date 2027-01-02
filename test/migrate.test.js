@@ -162,6 +162,7 @@ test('migrates legacy 1.21 mod to 26.4: build, properties, wrapper, metadata, mi
         'gradle/wrapper/gradle-wrapper.properties',
         'src/main/java/com/example/legacymod/LegacyMod.java',
         'src/main/java/com/example/legacymod/client/LegacyModClient.java',
+        'src/main/java/com/example/legacymod/mixin/client/ExampleClientMixin.java',
         'src/main/resources/fabric.mod.json',
         'src/main/resources/legacy-mod.mixins.json',
         'src/main/resources/legacymod.accesswidener',
@@ -262,18 +263,29 @@ test('renames Fabric API classes/constants conservatively in Java sources', asyn
     assert.match(main, /import net\.fabricmc\.fabric\.api\.event\.lifecycle\.v1\.ServerTickEvents;/);
 
     assert.match(client, /import net\.fabricmc\.fabric\.api\.client\.keymapping\.v1\.KeyMappingHelper;/);
-    assert.match(client, /KeyMappingHelper\.registerKeyMapping\(new KeyBinding\(/);
+    assert.match(client, /KeyMappingHelper\.registerKeyMapping\(new KeyMapping\(/);
     assert.doesNotMatch(client, /KeyBindingHelper/);
     assert.doesNotMatch(client, /registerKeyBinding/);
     assert.match(client, /ClientTickEvents\.END_CLIENT_TICK\.register/);
 
-    // Yarn-era vanilla names must be left untouched (they are manual work).
-    assert.match(main, /import net\.minecraft\.item\.ItemGroup;/);
-    assert.match(main, /import net\.minecraft\.util\.Identifier;/);
+    // Yarn-era vanilla classes are renamed to Mojang-mapped 26.x names
+    // (imports, fully-qualified names, and import-bound simple names).
+    assert.match(main, /import net\.minecraft\.world\.item\.CreativeModeTab;/);
+    assert.match(main, /import net\.minecraft\.resources\.Identifier;/);
+    assert.match(main, /import net\.minecraft\.server\.level\.ServerLevel;/);
+    assert.match(main, /ServerTickEvents\.END_LEVEL_TICK\.register\(\(ServerLevel world\)/);
+    assert.match(main, /CreativeModeTab createGroup\(\)/);
+    assert.match(main, /net\.minecraft\.network\.chat\.Component\.literal\("Legacy"\)/);
+    assert.match(main, /new Identifier\(MOD_ID, "init"\)/);
+    assert.doesNotMatch(main, /net\.minecraft\.(?:text\.Text|item\.ItemGroup|server\.world\.ServerWorld|util\.Identifier)/);
+    assert.match(client, /import net\.minecraft\.client\.Minecraft;/);
+    assert.match(client, /import net\.minecraft\.client\.KeyMapping;/);
+    assert.match(client, /import com\.mojang\.blaze3d\.platform\.InputConstants;/);
+    assert.match(client, /Minecraft mc = Minecraft\.getInstance\(\)/);
+    assert.doesNotMatch(client, /MinecraftClient|KeyBinding|InputUtil/);
+
+    // Member-level Yarn APIs have no class-table proof and stay manual.
     assert.match(main, /world\.getRegistryKey\(\)/);
-    assert.match(main, /net\.minecraft\.text\.Text\.literal\("Legacy"\)/);
-    assert.match(client, /MinecraftClient\.getInstance\(\)/);
-    assert.match(client, /import net\.minecraft\.client\.MinecraftClient;/);
 
     // Java comments survive untouched.
     assert.match(main, /\/\/ Old Yarn-era Fabric API lifecycle names \(renamed in 26\.1\)\./);
@@ -281,7 +293,7 @@ test('renames Fabric API classes/constants conservatively in Java sources', asyn
   });
 });
 
-test('manual checklist is non-empty and lists the fixture Yarn-era leftovers', async () => {
+test('manual checklist lists the left-over member work, not auto-renamed classes', async () => {
   await withFixture(LEGACY, async (tmp) => {
     const res = await migrateProject(tmp, { target: '26.4' });
     assert.equal(res.ok, true);
@@ -289,15 +301,18 @@ test('manual checklist is non-empty and lists the fixture Yarn-era leftovers', a
     assertChangeShape(res);
 
     const blob = res.manual.map((m) => `${m.file}:${m.line ?? ''} ${m.reason}`).join('\n');
-    for (const needle of [
+    assert.ok(blob.includes('world.getRegistryKey()'), 'manual checklist should mention world.getRegistryKey()');
+    for (const gone of [
       'MinecraftClient',
       'ItemGroup',
       'Identifier',
       'ServerWorld',
       'Text',
-      'world.getRegistryKey()',
+      'KeyBinding',
+      'InputUtil',
+      'MinecraftServer',
     ]) {
-      assert.ok(blob.includes(needle), `manual checklist should mention ${needle}`);
+      assert.ok(!blob.includes(gone), `manual checklist should not mention auto-renamed/unchanged ${gone}`);
     }
 
     // Successfully renamed Fabric API symbols must NOT appear in manual.
@@ -310,10 +325,55 @@ test('manual checklist is non-empty and lists the fixture Yarn-era leftovers', a
       assert.ok(fs.existsSync(path.join(tmp, item.file)), `manual file should exist: ${item.file}`);
     }
 
-    const legacyManual = res.manual.find((m) => m.reason.includes('MinecraftClient'));
+    const legacyManual = res.manual.find((m) => m.reason.includes('getRegistryKey'));
     assert.ok(legacyManual);
     assert.equal(typeof legacyManual.line, 'number');
     assert.match(legacyManual.file, /^src\/main\/java\//);
+  });
+});
+
+test('Yarn vanilla renames are import-bound and skip ambiguous simple names', async () => {
+  await withFixture(LEGACY, async (tmp) => {
+    const dir = path.join(tmp, 'src/main/java/com/example/legacymod');
+    fs.writeFileSync(
+      path.join(dir, 'PlainNames.java'),
+      [
+        'package com.example.legacymod;',
+        '',
+        '// A user class sharing a Yarn-era simple name must not be renamed.',
+        'public class PlainNames {',
+        '    static class Screen {}',
+        '    void f() { Screen s = new Screen(); }',
+        '}',
+        '',
+      ].join('\n'),
+    );
+    fs.writeFileSync(
+      path.join(dir, 'Collision.java'),
+      [
+        'package com.example.legacymod;',
+        '',
+        'import net.minecraft.client.MinecraftClient;',
+        'import net.minecraft.client.Minecraft;',
+        '',
+        'public class Collision {',
+        '    void f() { MinecraftClient c = MinecraftClient.getInstance(); }',
+        '}',
+        '',
+      ].join('\n'),
+    );
+
+    const res = await migrateProject(tmp, { target: '26.4' });
+    assert.equal(res.ok, true);
+    const plain = read(tmp, 'src/main/java/com/example/legacymod/PlainNames.java');
+    assert.match(plain, /class Screen \{\}/);
+    assert.match(plain, /Screen s = new Screen\(\)/);
+
+    const collision = read(tmp, 'src/main/java/com/example/legacymod/Collision.java');
+    assert.match(collision, /import net\.minecraft\.client\.MinecraftClient;/);
+    assert.match(collision, /MinecraftClient c = MinecraftClient\.getInstance\(\)/);
+    const blob = res.manual.map((m) => m.reason).join('\n');
+    assert.match(blob, /MinecraftClient maps to net\.minecraft\.client\.Minecraft, but Minecraft is already bound/);
   });
 });
 
